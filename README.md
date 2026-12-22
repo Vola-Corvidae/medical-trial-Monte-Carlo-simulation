@@ -7,7 +7,7 @@ Requirements: a C++20 compiler, the Boost headers, and Python 3 with pandas, num
 1. Adapt the Boost path in `build_windows.bat` or `build_linux.sh`.
 2. Build: run `build_windows.bat` in the "x64 Native Tools Command Prompt for VS", or `sh build_linux.sh` on Linux.
 3. Run: `SLSMonteCarlo.exe config.txt` on Windows, or `./SLSMonteCarlo config.txt` on Linux. Depending on your machine, this takes around 15 minutes.
-4. Visualize: `python analyze_simulation.py` in the same folder. `analyze_simulation.py` uses pandas, numpy und matplotlib.
+4. Visualize: `python analyze_simulation.py` in the same folder.
 
 The PoS is printed on the command line. Results per grid cell are written to `simulation_results.csv`, individual accepted trials to `simulation_Os_Hr.csv`.
 
@@ -15,7 +15,7 @@ The PoS is printed on the command line. Results per grid cell are written to `si
 See the comments in `config.txt`. The cure fraction option (`gpsCureFrac=true`) is experimental.
 
 # Results
-- `results_latest`: created during the week following 2026-10-28 (announcement of the last event). Uses priors similar to post_hoc, excluding lost to follow-up, which was not yet implemented at that point, PoS 45.8%
+- `results_latest`: created during the week following 2026-10-28 (announcement of the last event). Uses the same priors as `results_posthoc`, but without loss to follow-up, which was not yet implemented at that point, PoS 45.8%
 - `results_posthoc`: created after the trial results were published on 2026-11-17, using the current `config.txt`, PoS 42.4%
 
 # Disclaimer
