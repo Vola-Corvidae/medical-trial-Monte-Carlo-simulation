@@ -6,3 +6,6 @@ Copy the .cpp and .h files into your project folder. Use build_windows.bat on Wi
 
 # Parameters
 See the comments in config.txt
+
+# Disclaimer
+As of December 2026, the author holds SLS options that profit from a rising share price. This work was conducted independently, without compensation from or affiliation with SELLAS Life Sciences, and is intended for educational purposes only. It is not investment or medical advice, nor a recommendation to buy, hold, or sell any security. The results depend on the model's assumptions and may be wrong.
