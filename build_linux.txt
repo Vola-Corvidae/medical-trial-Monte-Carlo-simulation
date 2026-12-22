@@ -1,0 +1,4 @@
+#!/bin/sh
+BOOST=/usr/include
+MSGQUEUE=/usr/tools/MsgQueue
+g++ -std=c++20 -O2 -pthread -I"$BOOST" -I"$MSGQUEUE" SLSMonteCarlo.cpp -o SLSMonteCarlo

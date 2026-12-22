@@ -1,0 +1,171 @@
+# ============================================================================
+# Configuration file for SLS Monte Carlo simulation
+# Lines starting with '#' are treated as comments and ignored.
+# ============================================================================
+
+
+# ----------------------------------------------------------------------------
+# Simulation settings
+# ----------------------------------------------------------------------------
+
+# Number of Monte Carlo iterations per grid cell
+numSimulations=10000
+
+# If true, only power is calculated (filters for interim analyses are skipped).
+# If false, the full simulation with all interim filters is run.
+calcPower=false
+
+# If true, the GPS arm uses a cure fraction (mixture model with a cured
+# fraction). If false, both arms use a standard Weibull model.
+gpsCureFrac=false
+
+
+# ----------------------------------------------------------------------------
+# Conditional power / futility settings
+# ----------------------------------------------------------------------------
+
+# Minimum conditional power required at an interim analysis to continue
+# the trial (otherwise the trial is stopped for futility).
+minCondPowerFutility=0.1
+
+# Type of conditional power calculation:
+#   OPS_EFFECT    = conditional power based on the observed treatment effect
+#   DESIGN_EFFECT = conditional power based on the assumed design effect
+cpTestType=DESIGN_EFFECT
+
+# Assumed design power (only used when cpTestType = DESIGN_EFFECT)
+designPower=0.9
+
+
+# ----------------------------------------------------------------------------
+# Trial design: event counts and success criteria
+# ----------------------------------------------------------------------------
+
+# Planned number of events at the first interim analysis (IA1)
+eventsIaAll=60
+
+# Planned number of events at the final analysis (FA)
+eventsFaAll=80
+
+# Type of success test at the final analysis and efficency hold at interim:
+#   HR_TEST     = success if hazard ratio < hrLimitFa
+#   PVALUE_TEST = success if p-value < pLimitFa
+successTestType=HR_TEST
+
+# Success thresholds at the final analysis
+pLimitFa=0.0446
+hrLimitFa=0.636
+
+# Efficacy thresholds at the first interim analysis
+pLimitIa=0.0236
+hrLimitIa=0.547
+
+
+# ----------------------------------------------------------------------------
+# Interim analysis timing and known event constraints
+# ----------------------------------------------------------------------------
+
+# Calendar time (months) of IA1 and IA2, measured from end of recruitment
+timeAtIa1=8.0
+timeAtIa2=16.0
+
+# Allowed deviation (months) between the simulated time of the 60th event
+# and the planned calendar time of IA1
+graceFilter1=1.0
+
+# Expected median follow-up time at IA1 and allowed tolerance
+medianFollowUpTimeIa1=13.5
+graceMedianFollowUpTime=1.0
+
+# Known event counts at fixed calendar times (used as filters so that only
+# simulations matching the real observed event counts are retained).
+# Each block specifies the calendar time (months), the observed event count,
+# and the allowed tolerance (grace window).
+timeDec25=20.0
+eventsDec25=72
+graceDec25=1
+
+timeMay26=25.0
+eventsMay26=78
+graceMay26=1
+
+timeOct26=30.5
+eventsOct26=80
+graceOct26=2
+
+
+# ----------------------------------------------------------------------------
+# Recruitment (enrollment) schedule
+# ----------------------------------------------------------------------------
+# Enrollment is split into three phases with different recruitment rates.
+# Each phase is defined by its end time (months) and the number of patients
+# enrolled in that phase. Patients are split evenly between both arms.
+
+# Phase 1: very slow recruitment, ends at month 21 with 20 patients total
+timePhase1=21.0
+patientsPhase1=20
+
+# Phase 2: strongly accelerated recruitment, ends at month 33 with 80 patients total
+timePhase2=33.0
+patientsPhase2=80
+
+# Phase 3: moderate recruitment until completion, ends at month 38 with 26 patients total
+timePhase3=38.0
+patientsPhase3=26
+
+
+# ----------------------------------------------------------------------------
+# Grid definition for the Monte Carlo integration
+# ----------------------------------------------------------------------------
+# Grid cells are half-open intervals [lo, lo + step); simulation is performed
+# at the cell midpoint. The prior mass of each cell is the integral of the
+# prior density over the cell.
+
+# Step size and start value for the median overall survival (MOS) grid
+stepMos=1.0
+startMosBat=5.0
+startMosGps=12.0
+
+# Step size and start value for the Weibull shape parameter grid
+stepShape=0.1
+startShape=0.4
+
+# Step size for the cure-fraction grid (only used when gpsCureFrac = true)
+stepCureFrac=0.05
+
+
+# ----------------------------------------------------------------------------
+# Priors
+# ----------------------------------------------------------------------------
+# Priors for the median OS of each arm are log-normal distributions,
+# parameterized by their median and standard deviation.
+
+# Control arm: median OS prior
+median_control_prior=15.0
+std_control_prior=3.0
+
+# Treatment (GPS) arm: median OS prior
+median_treatment_prior=21.0
+std_treatment_prior=8.0
+
+# Beta prior parameters for the GPS cure fraction
+# (only used when gpsCureFrac = true)
+alphaPrior=2.0
+betaPrior=5.0
+
+# Log-normal prior parameters (mu, sigma) for the Weibull shape of the BAT arm
+medianBatMuPriorScale=-0.406
+medianBatSigmaPriorScale=0.15
+
+# Log-normal prior parameters (mu, sigma) for the Weibull shape (or cure
+# fraction) of the GPS arm
+medianGpsMuPriorScale=-0.406
+medianGpsSigmaPriorScale=0.277
+
+
+# ----------------------------------------------------------------------------
+# Lost-to-followup-rates
+# ----------------------------------------------------------------------------
+
+ltfuBat = 0.06   
+ltfuGps = 0.06
