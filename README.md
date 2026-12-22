@@ -7,7 +7,7 @@ Requirements: a C++20 compiler, the Boost headers, and Python 3 with pandas, num
 1. Adapt the Boost path in `build_windows.bat` or `build_linux.sh`.
 2. Build: run `build_windows.bat` in the "x64 Native Tools Command Prompt for VS", or `sh build_linux.sh` on Linux.
 3. Run: `SLSMonteCarlo.exe config.txt` on Windows, or `./SLSMonteCarlo config.txt` on Linux. Depending on your machine, this takes around 15 minutes.
-4. Visualize: `python analyze_simulation.py` in the same folder.
+4. Visualize: `python analyze_simulation.py` in the same folder. `analyze_simulation.py` uses pandas, numpy und matplotlib.
 
 The PoS is printed on the command line. Results per grid cell are written to `simulation_results.csv`, individual accepted trials to `simulation_Os_Hr.csv`.
 
